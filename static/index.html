@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Expert</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Marked for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Upload Area -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">📄</div>
+                <h1>DocuBrain AI</h1>
+            </div>
+            
+            <div class="upload-section" id="drop-zone">
+                <div class="upload-icon">☁️</div>
+                <h3>Upload PDF</h3>
+                <p>Drag & drop or click to browse</p>
+                <input type="file" id="file-input" accept=".pdf" hidden>
+            </div>
+
+            <div class="status-card hidden" id="status-card">
+                <div class="status-icon">✓</div>
+                <div class="status-info">
+                    <span class="filename" id="filename-display">document.pdf</span>
+                    <span class="meta" id="chunk-display">Processing...</span>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4>System Status</h4>
+                <div class="status-item">
+                    <span class="dot online"></span> Backend Active
+                </div>
+                <div class="status-item">
+                    <span class="dot online"></span> Vector DB Ready
+                </div>
+                 <div class="status-item">
+                    <span class="dot online"></span> OpenRouter Connected
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-interface">
+            <div class="chat-header">
+                <h2>Ask questions about your document</h2>
+                <span class="badge">RAG Enabled</span>
+            </div>
+
+            <div class="chat-history" id="chat-history">
+                <div class="message system-welcome">
+                    <div class="avatar">🤖</div>
+                    <div class="content">
+                        <p>Hello! Upload a PDF to the left to get started. I can answer specific questions based on its content.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Ask a question..." disabled>
+                    <button id="send-btn" disabled>
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="typing-indicator hidden" id="typing-indicator">
+                    <span>•</span><span>•</span><span>•</span> AI is thinking
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
